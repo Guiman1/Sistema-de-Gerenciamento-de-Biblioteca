@@ -73,3 +73,7 @@ class LivroService:
             LivroDAO.atualizar_livro(livro)
 
             return "Livro atualizado com sucesso."
+
+    @staticmethod
+    def listar_disponiveis():
+        return LivroDAO.listar_disponiveis()

@@ -4,12 +4,14 @@ import Login from './pages/Login.jsx'
 import Livros from './pages/Livros.jsx'
 import Emprestimos from './pages/Emprestimos.jsx'
 import Devolucoes from './pages/Devolucoes.jsx'
+import Relatorios from './pages/Relatorios.jsx'
 
 const paginas = {
   inicio: { menu: 'Início', titulo: 'Sistema de Biblioteca' },
   livros: { menu: 'Acervo de livros', titulo: 'Gerenciamento do Acervo', Tela: Livros },
   emprestimos: { menu: 'Empréstimos', titulo: 'Registro de Empréstimos', Tela: Emprestimos },
   devolucoes: { menu: 'Devoluções', titulo: 'Registro de Devoluções', Tela: Devolucoes },
+  relatorios: { menu: 'Relatórios', titulo: 'Relatórios de Empréstimos', Tela: Relatorios },
 }
 
 export default function App() {

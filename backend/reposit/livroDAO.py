@@ -44,3 +44,7 @@ class LivroDAO:
                 Livro.autor.ilike('%' + titulo + '%')
             )
         ).all()
+
+    @staticmethod
+    def listar_disponiveis():
+        return Livro.query.filter(Livro.total_disponivel > 0).all()

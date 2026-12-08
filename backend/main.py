@@ -5,6 +5,8 @@ from configdb import db
 from blueprints.livros import livros_bp
 from blueprints.emprestimos import emprestimos_bp
 from blueprints.devolucoes import devolucoes_bp
+from blueprints.estoque import estoque_bp
+from blueprints.relatorios import relatorios_bp
 from blueprints.login import login_bp
 
 app = Flask(__name__)
@@ -18,6 +20,8 @@ db.init_app(app)
 app.register_blueprint(livros_bp)
 app.register_blueprint(emprestimos_bp)
 app.register_blueprint(devolucoes_bp)
+app.register_blueprint(estoque_bp)
+app.register_blueprint(relatorios_bp)
 app.register_blueprint(login_bp)
 
 with app.app_context():

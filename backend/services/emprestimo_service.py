@@ -43,3 +43,15 @@ class EmprestimoService:
             LivroDAO.atualizar_livro(livro)
             EmprestimoDAO.atualizar_emprestimo(emprestimo)
             return "Livro devolvido com sucesso!"
+
+    @staticmethod
+    def listar_ativos():
+        return EmprestimoDAO.listar_por_status(False)
+
+    @staticmethod
+    def listar_devolvidos():
+        return EmprestimoDAO.listar_por_status(True)
+
+    @staticmethod
+    def listar_atrasados():
+        return EmprestimoDAO.listar_atrasados()

@@ -1,5 +1,6 @@
 from configdb import db
 from modelos.emprestimo import Emprestimo
+from datetime import datetime
 
 class EmprestimoDAO:
 
@@ -24,3 +25,13 @@ class EmprestimoDAO:
     def atualizar_emprestimo(emprestimo):
         db.session.add(emprestimo)
         db.session.commit()
+
+    @staticmethod
+    def listar_por_status(status):
+        return Emprestimo.query.filter_by(status=status).all()
+
+    @staticmethod
+    def listar_atrasados():
+        return Emprestimo.query.filter(
+            Emprestimo.status == False,
+            Emprestimo.data_prevista_devolucao < datetime.now()).all()
